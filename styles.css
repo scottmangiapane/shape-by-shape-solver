@@ -183,7 +183,8 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
   border-radius: 3px;
   background: var(--game-yellow);
   box-shadow: 0 0 0 1px rgba(77, 56, 35, .45);
-  touch-action: manipulation;
+  touch-action: none;
+  user-select: none;
 }
 .board-canvas { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .board-cell {
@@ -203,6 +204,7 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
 }
 .board-cell:hover { background: rgba(255, 255, 255, .16); }
 .board-cell:focus-visible { z-index: 2; outline-offset: -4px; }
+.board-cell:disabled { cursor: wait; }
 .board-help { margin: 13px 0 20px; color: var(--muted); font-size: 13px; text-align: center; }
 .editor-actions { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 9px; }
 .button {
@@ -333,5 +335,8 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
 .combined-piece-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .combined-piece-group { min-width: 0; }
 .combined-piece-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 15px; }
-.combined-piece-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: 13px; }
+.combined-piece-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.combined-piece-list li { min-height: 44px; display: flex; align-items: center; gap: 12px; color: var(--ink-soft); font-size: 13px; }
+.piece-thumb-slot { width: 68px; flex: 0 0 auto; display: flex; justify-content: center; }
+@media (hover: none) { .palette-hint { display: none; } }
 @media (max-width: 520px) { .combined-piece-lists { grid-template-columns: 1fr; } }

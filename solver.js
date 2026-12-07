@@ -276,18 +276,6 @@
     return items;
   }
 
-  function transformBoard(source, rotations, reflect) {
-    let board = cloneBoard(source);
-    if (reflect) board = board.slice().reverse().map(row => row.map(cell => FLIP_SYMBOL[cell]));
-    for (let i = 0; i < rotations; i++) {
-      const h = board.length, w = board[0].length;
-      const next = Array.from({ length: w }, () => Array(h));
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) next[x][h - 1 - y] = ROTATE_SYMBOL[board[y][x]];
-      board = next;
-    }
-    return board;
-  }
-
   function composePlacements(placements, width = 6, height = 6) {
     const board = Array.from({ length: height }, () => Array(width).fill(EMPTY));
     for (const placement of placements) {
@@ -347,13 +335,11 @@
     RED_SHAPES,
     YELLOW_SHAPES,
     EXAMPLE_BOARD,
-    TRIANGLES: [...TRIANGLES],
     SearchLimitError,
     invertPuzzle,
     solveLayer,
     solveBoth,
     generatePuzzle,
-    transformBoard,
     validateBoard,
   };
 });
