@@ -317,7 +317,6 @@
         const yellowBoard = composePlacements(yellowPlacements.map(p => ({ ...p, piece: p.piece - RED_SHAPES.length })));
         if (!board || !yellowBoard) continue;
         if (JSON.stringify(invertPuzzle(board)) !== JSON.stringify(yellowBoard)) continue;
-        if (JSON.stringify(board) === JSON.stringify(EXAMPLE_BOARD)) continue;
         return { board, source: 'random-tiling' };
       } catch (error) {
         if (!(error instanceof SearchLimitError)) throw error;
