@@ -315,6 +315,8 @@
       setEditorStatus('No solution found. Edit the board and try again.', 'error');
     }
     drawSolutionBoard();
+    // On small screens the solution is below the button.
+    (red || yellow ? ui.solutionBoard : ui.solutionFailure).scrollIntoView({ block: 'nearest' });
   }
 
   /* ---------- Card scanning ---------- */
