@@ -18,7 +18,7 @@ A static browser-based solver for [ThinkFun’s](https://www.thinkfun.com/) Shap
 2. Select **Solve puzzle** to find the red and yellow piece placements.
 3. Select **Generate puzzle** for a new solvable challenge, then reveal the solution when you’re ready.
 
-The combined solution view shows both colors at once, outlines only actual piece boundaries, and includes row/column markers and piece starting coordinates.
+The solution shows both colors at once with every piece outlined.
 
 ### Scanning cards
 
