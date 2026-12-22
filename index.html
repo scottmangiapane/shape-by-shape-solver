@@ -56,32 +56,7 @@
           <span class="section-label">Choose a tile</span>
           <span class="palette-hint">Drag to paint · keys 1–6 switch tiles</span>
         </div>
-        <div class="palette" role="group" aria-label="Tile palette">
-          <button class="palette-tool is-selected" type="button" data-symbol="empty" aria-pressed="true" title="Empty cell">
-            <canvas class="tool-preview" width="64" height="64" data-preview-symbol="empty" aria-hidden="true"></canvas>
-            <span>Empty</span>
-          </button>
-          <button class="palette-tool" type="button" data-symbol="square" aria-pressed="false" title="Full square">
-            <canvas class="tool-preview" width="64" height="64" data-preview-symbol="square" aria-hidden="true"></canvas>
-            <span>Square</span>
-          </button>
-          <button class="palette-tool" type="button" data-symbol="lower-left" aria-pressed="false" title="Lower-left triangle">
-            <canvas class="tool-preview" width="64" height="64" data-preview-symbol="lower-left" aria-hidden="true"></canvas>
-            <span>Lower left</span>
-          </button>
-          <button class="palette-tool" type="button" data-symbol="lower-right" aria-pressed="false" title="Lower-right triangle">
-            <canvas class="tool-preview" width="64" height="64" data-preview-symbol="lower-right" aria-hidden="true"></canvas>
-            <span>Lower right</span>
-          </button>
-          <button class="palette-tool" type="button" data-symbol="upper-right" aria-pressed="false" title="Upper-right triangle">
-            <canvas class="tool-preview" width="64" height="64" data-preview-symbol="upper-right" aria-hidden="true"></canvas>
-            <span>Upper right</span>
-          </button>
-          <button class="palette-tool" type="button" data-symbol="upper-left" aria-pressed="false" title="Upper-left triangle">
-            <canvas class="tool-preview" width="64" height="64" data-preview-symbol="upper-left" aria-hidden="true"></canvas>
-            <span>Upper left</span>
-          </button>
-        </div>
+        <div class="palette" role="group" aria-label="Tile palette"></div>
 
         <div class="board-caption">
           <span class="section-label">Your layout</span>
@@ -110,13 +85,12 @@
         </div>
 
         <div id="solution-content" class="solution-content" hidden>
-          <div id="solution-summary" class="solution-summary"></div>
           <div id="solution-result" aria-live="polite"></div>
         </div>
 
         <div id="solution-failure" class="solution-failure" hidden>
           <h3>No solution found</h3>
-          <p id="failure-copy">This board doesn't have a solution with the current piece set. Check the tiles and try again.</p>
+          <p>Neither layer has a solution for this board. Check the tiles and try again.</p>
         </div>
       </section>
     </div>

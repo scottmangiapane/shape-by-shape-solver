@@ -10,14 +10,13 @@
   const EMPTY = '□';
   const SQUARE = '■';
   const TILES = [
-    { key: 'empty', symbol: EMPTY, name: 'empty' },
-    { key: 'square', symbol: SQUARE, name: 'square' },
-    { key: 'lower-left', symbol: '◣', name: 'lower-left triangle' },
-    { key: 'lower-right', symbol: '◢', name: 'lower-right triangle' },
-    { key: 'upper-right', symbol: '◥', name: 'upper-right triangle' },
-    { key: 'upper-left', symbol: '◤', name: 'upper-left triangle' },
+    { symbol: EMPTY, label: 'Empty', name: 'empty' },
+    { symbol: SQUARE, label: 'Square', name: 'square' },
+    { symbol: '◣', label: 'Lower left', name: 'lower-left triangle' },
+    { symbol: '◢', label: 'Lower right', name: 'lower-right triangle' },
+    { symbol: '◥', label: 'Upper right', name: 'upper-right triangle' },
+    { symbol: '◤', label: 'Upper left', name: 'upper-left triangle' },
   ];
-  const SYMBOL_BY_KEY = Object.fromEntries(TILES.map(tile => [tile.key, tile.symbol]));
   const NAME_BY_SYMBOL = Object.fromEntries(TILES.map(tile => [tile.symbol, tile.name]));
 
   // Unit-square polygons for each tile; shared by filling and outlining.
@@ -45,13 +44,10 @@
     loadExampleButton: $('load-example'),
     clearButton: $('clear-board'),
     scanButton: $('scan-card'),
-    paletteButtons: [...document.querySelectorAll('.palette-tool')],
     solutionEmpty: $('solution-empty'),
     solutionContent: $('solution-content'),
     solutionFailure: $('solution-failure'),
-    solutionSummary: $('solution-summary'),
     solutionResult: $('solution-result'),
-    failureCopy: $('failure-copy'),
     statusTag: $('solution-status-tag'),
   };
 
@@ -145,13 +141,34 @@
     context.restore();
   }
 
+  /* ---------- Palette ---------- */
+
+  const palette = document.querySelector('.palette');
+  const paletteButtons = TILES.map(({ symbol, label, name }, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'palette-tool';
+    button.title = name[0].toUpperCase() + name.slice(1);
+    button.setAttribute('aria-keyshortcuts', String(index + 1));
+    const preview = document.createElement('canvas');
+    preview.className = 'tool-preview';
+    preview.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span');
+    text.textContent = label;
+    button.append(preview, text);
+    button.addEventListener('click', () => setSelectedSymbol(symbol));
+    return button;
+  });
+  palette.append(...paletteButtons);
+
   function drawPalettePreviews() {
-    document.querySelectorAll('.tool-preview').forEach(canvas => {
+    paletteButtons.forEach((button, index) => {
+      const canvas = button.querySelector('canvas');
       const size = canvas.getBoundingClientRect().width || 36;
       const context = setupCanvas(canvas, size, size);
       context.fillStyle = COLORS.yellow;
       context.fillRect(0, 0, size, size);
-      fillSymbol(context, SYMBOL_BY_KEY[canvas.dataset.previewSymbol], 0, 0, size, COLORS.red);
+      fillSymbol(context, TILES[index].symbol, 0, 0, size, COLORS.red);
     });
   }
 
@@ -172,8 +189,6 @@
       }
       return element;
     };
-    const corner = document.createElement('div');
-    corner.className = 'axis-corner';
 
     const grid = document.createElement('div');
     grid.className = 'board-grid';
@@ -185,7 +200,7 @@
     canvas.setAttribute('aria-hidden', 'true');
     grid.appendChild(canvas);
 
-    frame.append(corner, axis('column-labels'), axis('row-labels'), grid);
+    frame.append(axis('column-labels'), axis('row-labels'), grid);
     return { frame, grid, canvas };
   }
 
@@ -263,8 +278,8 @@
 
   function setSelectedSymbol(symbol) {
     state.selectedSymbol = symbol;
-    ui.paletteButtons.forEach(button => {
-      const selected = SYMBOL_BY_KEY[button.dataset.symbol] === symbol;
+    paletteButtons.forEach((button, index) => {
+      const selected = TILES[index].symbol === symbol;
       button.classList.toggle('is-selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
@@ -293,7 +308,7 @@
   function setBusy(busy, label) {
     state.busy = busy;
     state.painting = false;
-    [ui.solveButton, ui.generateButton, ui.loadExampleButton, ui.clearButton, ui.scanButton, ...ui.paletteButtons, ...cells]
+    [ui.solveButton, ui.generateButton, ui.loadExampleButton, ui.clearButton, ui.scanButton, ...paletteButtons, ...cells]
       .forEach(button => { button.disabled = busy; });
     ui.solveButton.textContent = busy && label ? label : solveLabel();
   }
@@ -305,14 +320,13 @@
     none: { panel: 'failure', tag: 'No solution', tone: 'failed' },
   };
 
-  function showSolutionView(name, failureCopy) {
+  function showSolutionView(name) {
     const view = SOLUTION_VIEWS[name];
     ui.solutionEmpty.hidden = view.panel !== 'empty';
     ui.solutionContent.hidden = view.panel !== 'content';
     ui.solutionFailure.hidden = view.panel !== 'failure';
     ui.statusTag.textContent = view.tag;
     ui.statusTag.className = `solution-tag is-${view.tone}`;
-    if (failureCopy) ui.failureCopy.textContent = failureCopy;
   }
 
   function resetSolution(message) {
@@ -325,7 +339,6 @@
   /* ---------- Solution ---------- */
 
   const solutionBoard = createBoardFrame('Combined red and yellow solution board');
-  solutionBoard.canvas.classList.add('solution-board-canvas');
 
   function solvedLayers() {
     if (!state.solutions) return [];
@@ -368,26 +381,6 @@
     strokeEdges(context, pieceOutline(local), unit, 1.5);
   }
 
-  function renderSummary() {
-    ui.solutionSummary.replaceChildren(...[
-      { name: 'Red', className: 'red-dot', solution: state.solutions.red },
-      { name: 'Yellow', className: 'yellow-dot', solution: state.solutions.yellow },
-    ].map(layer => {
-      const chip = document.createElement('div');
-      chip.className = 'summary-chip';
-      const dot = document.createElement('span');
-      dot.className = `layer-dot ${layer.className}`;
-      const copy = document.createElement('div');
-      const strong = document.createElement('strong');
-      strong.textContent = layer.solution ? `${layer.solution.length} pieces` : 'No solution';
-      const small = document.createElement('small');
-      small.textContent = `${layer.name} layer`;
-      copy.append(strong, small);
-      chip.append(dot, copy);
-      return chip;
-    }));
-  }
-
   function renderPieceLists() {
     const lists = document.createElement('div');
     lists.className = 'combined-piece-lists';
@@ -420,7 +413,6 @@
   }
 
   function renderSolution() {
-    renderSummary();
     ui.solutionResult.replaceChildren(solutionBoard.frame, renderPieceLists());
     drawSolutionBoard();
   }
@@ -431,30 +423,20 @@
     setEditorStatus('Checking placements for both color layers…');
 
     window.setTimeout(() => {
-      try {
-        const solutions = Solver.solveBoth(state.board);
-        state.solutions = solutions;
-        const redSolved = solutions.red !== null;
-        const yellowSolved = solutions.yellow !== null;
-
-        if (!redSolved && !yellowSolved) {
-          showSolutionView('none', 'Neither layer has a solution for this board. Check the tiles and try again.');
-          setEditorStatus('No solution found. Edit the board and try again.', 'error');
-        } else if (!redSolved || !yellowSolved) {
-          showSolutionView('partial');
-          setEditorStatus(`${redSolved ? 'Red' : 'Yellow'} layer solved; the other layer has no solution.`, 'error');
-          renderSolution();
-        } else {
-          showSolutionView('solved');
-          setEditorStatus(state.generatedPuzzle ? 'Solution revealed. Both layers have a verified solution.' : 'Both layers solved successfully.', 'success');
-          renderSolution();
-        }
-      } catch (error) {
-        resetSolution();
-        setEditorStatus(error.message || 'Something went wrong while solving the board.', 'error');
-      } finally {
-        setBusy(false);
+      state.solutions = Solver.solveBoth(state.board);
+      const { red, yellow } = state.solutions;
+      if (red && yellow) {
+        showSolutionView('solved');
+        setEditorStatus(state.generatedPuzzle ? 'Solution revealed. Both layers have a verified solution.' : 'Both layers solved successfully.', 'success');
+      } else if (red || yellow) {
+        showSolutionView('partial');
+        setEditorStatus(`${red ? 'Red' : 'Yellow'} layer solved; the other layer has no solution.`, 'error');
+      } else {
+        showSolutionView('none');
+        setEditorStatus('No solution found. Edit the board and try again.', 'error');
       }
+      renderSolution();
+      setBusy(false);
     }, 20);
   }
 
@@ -464,14 +446,9 @@
     ui.generateButton.textContent = 'Generating…';
     setEditorStatus('Creating a puzzle with a guaranteed solution…');
     window.setTimeout(() => {
-      try {
-        loadBoard(Solver.generatePuzzle(), { generated: true, message: 'Puzzle ready. Press “Reveal solution” when you are ready.' });
-      } catch (error) {
-        setEditorStatus(error.message || 'Could not generate a puzzle.', 'error');
-      } finally {
-        ui.generateButton.textContent = 'Generate puzzle';
-        setBusy(false);
-      }
+      loadBoard(Solver.generatePuzzle(), { generated: true, message: 'Puzzle ready. Press “Reveal solution” when you are ready.' });
+      ui.generateButton.textContent = 'Generate puzzle';
+      setBusy(false);
     }, 20);
   }
 
@@ -700,11 +677,6 @@
 
   /* ---------- Wiring ---------- */
 
-  ui.paletteButtons.forEach((button, index) => {
-    button.addEventListener('click', () => setSelectedSymbol(SYMBOL_BY_KEY[button.dataset.symbol]));
-    button.setAttribute('aria-keyshortcuts', String(index + 1));
-  });
-
   // Number keys 1–6 pick a tile from the palette.
   document.addEventListener('keydown', event => {
     if (state.busy || scan.dialog.open || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -724,7 +696,7 @@
 
   new ResizeObserver(drawEditorBoard).observe(editor.grid);
   new ResizeObserver(drawSolutionBoard).observe(solutionBoard.grid);
-  new ResizeObserver(drawPalettePreviews).observe(document.querySelector('.palette'));
+  new ResizeObserver(drawPalettePreviews).observe(palette);
 
   buildEditorCells();
   loadBoard(state.board, { message: 'Example puzzle loaded. Edit any cell to make it your own.' });

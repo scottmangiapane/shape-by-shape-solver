@@ -73,7 +73,6 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
   gap: 14px;
   margin-bottom: 24px;
 }
-.panel-heading h1,
 .panel-heading h2 {
   margin: 0;
   font-size: 25px;
@@ -149,7 +148,6 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
   grid-template-rows: 20px auto;
   gap: 4px 7px;
 }
-.axis-corner { grid-area: 1 / 1; }
 .column-labels {
   grid-area: 1 / 2;
   width: calc(var(--cell) * 6);
@@ -262,19 +260,6 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
 .solution-empty p,
 .solution-failure p { max-width: 330px; margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .solution-content { min-width: 0; }
-.solution-summary { display: flex; gap: 10px; margin: -5px 0 20px; }
-.summary-chip {
-  flex: 1;
-  min-width: 0;
-  padding: 11px 12px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-.summary-chip strong { display: block; font-size: 14px; }
-.summary-chip small { display: block; color: var(--muted); font-size: 12px; }
 .layer-dot { width: 10px; height: 10px; display: inline-block; flex: 0 0 auto; border-radius: 50%; }
 .red-dot { background: var(--game-red); }
 .yellow-dot { background: #e6b800; }
@@ -323,12 +308,11 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
   .step-number { width: 22px; height: 22px; border-radius: 7px; font-size: 11px; }
   .how-step strong { font-size: 12px; }
   .how-step small { font-size: 10px; }
-  .product-visual { display: flex; }
   .product-visual img { height: 175px; }
   .workspace { gap: 14px; }
   .panel { padding: 18px 13px; border-radius: 14px; }
   .panel-heading { margin-bottom: 20px; }
-  .panel-heading h1, .panel-heading h2 { font-size: 22px; }
+  .panel-heading h2 { font-size: 22px; }
   .palette { gap: 5px; margin-bottom: 21px; }
   .palette-tool { min-height: 78px; padding: 6px 1px; gap: 5px; }
   .tool-preview { width: 32px; height: 32px; }
@@ -340,25 +324,11 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
   .button { min-height: 44px; padding: 9px 7px; font-size: 13px; }
   #solve-puzzle { grid-column: 1 / -1; }
   .inline-status { font-size: 12px; }
-  .summary-chip { padding: 8px; gap: 7px; }
-  .summary-chip strong { font-size: 12px; }
-  .summary-chip small { font-size: 11px; }
 }
 
 /* The editor and solution share the same board frame, dimensions, and axes. */
 #solution-result { display: grid; justify-items: stretch; gap: 16px; }
-#solution-result .board-frame { margin: 0 auto; }
 #solution-result .board-grid { cursor: default; }
-#solution-result .solution-board-canvas {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  aspect-ratio: auto;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
 .combined-piece-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .combined-piece-group { min-width: 0; }
 .combined-piece-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 15px; }
