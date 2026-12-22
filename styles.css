@@ -34,9 +34,10 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
 .eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .source-link { color: var(--ink-soft); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .source-link:hover { color: var(--blue); }
-.intro-panel { display: flex; align-items: center; gap: 18px; margin: 0 0 20px; }
-.intro-panel img { height: 72px; }
-.intro-panel p { max-width: 610px; margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.intro-panel { display: flex; align-items: center; gap: 32px; margin: 0 0 22px; padding: 20px 30px; border: 1px solid #e3e4df; border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); }
+.intro-panel img { height: 210px; filter: drop-shadow(0 8px 12px rgba(25, 35, 50, .13)); }
+.intro-panel h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.035em; line-height: 1.2; }
+.intro-panel p { max-width: 610px; margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
 .intro-panel a { color: inherit; font-weight: 700; text-underline-offset: 2px; }
 .workspace {
   display: grid;
@@ -237,6 +238,10 @@ button:focus-visible { outline: 3px solid rgba(49, 89, 223, .6); outline-offset:
   .site-header h1 { font-size: 25px; }
   .eyebrow { font-size: 9px; }
   .source-link { font-size: 11px; }
+  .intro-panel { gap: 16px; margin-bottom: 14px; padding: 16px 13px; border-radius: 14px; }
+  .intro-panel img { height: 170px; }
+  .intro-panel h2 { font-size: 20px; }
+  .intro-panel p { font-size: 13px; }
   .workspace { gap: 14px; }
   .board-grid { --cell: clamp(40px, 12vw, 52px); }
   .panel { padding: 18px 13px; border-radius: 14px; }
