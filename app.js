@@ -303,7 +303,6 @@
     solved: { panel: 'content', tag: 'Solved', tone: 'solved' },
     partial: { panel: 'content', tag: 'Partial solution', tone: 'failed' },
     none: { panel: 'failure', tag: 'No solution', tone: 'failed' },
-    limit: { panel: 'failure', tag: 'Could not verify', tone: 'failed' },
   };
 
   function showSolutionView(name, failureCopy) {
@@ -331,9 +330,9 @@
   function solvedLayers() {
     if (!state.solutions) return [];
     return [
-      { id: 'red', name: 'Red', color: COLORS.red, solution: state.solutions.red },
-      { id: 'yellow', name: 'Yellow', color: COLORS.yellow, solution: state.solutions.yellow },
-    ].filter(layer => layer.solution);
+      { id: 'red', name: 'Red', color: COLORS.red, placements: state.solutions.red },
+      { id: 'yellow', name: 'Yellow', color: COLORS.yellow, placements: state.solutions.yellow },
+    ].filter(layer => layer.placements);
   }
 
   function drawSolutionBoard() {
@@ -347,7 +346,7 @@
 
     const edges = new Map();
     for (const layer of solvedLayers()) {
-      for (const placement of layer.solution.placements) {
+      for (const placement of layer.placements) {
         fillPlacement(context, placement, cell, layer.color);
         for (const [a, b] of pieceOutline(placement)) edges.set(edgeKey(a, b), [a, b]);
       }
@@ -380,7 +379,7 @@
       dot.className = `layer-dot ${layer.className}`;
       const copy = document.createElement('div');
       const strong = document.createElement('strong');
-      strong.textContent = layer.solution ? `${layer.solution.placements.length} pieces` : 'No solution';
+      strong.textContent = layer.solution ? `${layer.solution.length} pieces` : 'No solution';
       const small = document.createElement('small');
       small.textContent = `${layer.name} layer`;
       copy.append(strong, small);
@@ -402,7 +401,7 @@
 
       const list = document.createElement('ul');
       list.className = 'combined-piece-list';
-      const ordered = layer.solution.placements.slice().sort((a, b) => a.y - b.y || a.x - b.x);
+      const ordered = layer.placements.slice().sort((a, b) => a.y - b.y || a.x - b.x);
       for (const placement of ordered) {
         const item = document.createElement('li');
         const slot = document.createElement('span');
@@ -451,14 +450,8 @@
           renderSolution();
         }
       } catch (error) {
-        state.solutions = null;
-        if (error.name === 'SearchLimitError') {
-          showSolutionView('limit', 'This layout is unusually difficult to verify. No answer was confirmed before the search safety limit; try adjusting a few tiles and solving again.');
-          setEditorStatus('Search limit reached before a solution could be confirmed. Try a slightly different layout.', 'error');
-        } else {
-          showSolutionView('idle');
-          setEditorStatus(error.message || 'Something went wrong while solving the board.', 'error');
-        }
+        resetSolution();
+        setEditorStatus(error.message || 'Something went wrong while solving the board.', 'error');
       } finally {
         setBusy(false);
       }
@@ -472,8 +465,7 @@
     setEditorStatus('Creating a puzzle with a guaranteed solution…');
     window.setTimeout(() => {
       try {
-        const generated = Solver.generatePuzzle({ attempts: 4, maxNodes: 40000 });
-        loadBoard(generated.board, { generated: true, message: 'Puzzle ready. Press “Reveal solution” when you are ready.' });
+        loadBoard(Solver.generatePuzzle(), { generated: true, message: 'Puzzle ready. Press “Reveal solution” when you are ready.' });
       } catch (error) {
         setEditorStatus(error.message || 'Could not generate a puzzle.', 'error');
       } finally {
@@ -542,13 +534,8 @@
 
   // Every real card is solvable, so a board without a solution was misread.
   function isPlausibleCard(board) {
-    try {
-      const solutions = Solver.solveBoth(board);
-      return Boolean(solutions.red && solutions.yellow);
-    } catch (error) {
-      if (error instanceof Solver.SearchLimitError) return true;
-      throw error;
-    }
+    const { red, yellow } = Solver.solveBoth(board);
+    return Boolean(red && yellow);
   }
 
   function drawScanOverlay(result, { width, height }, recognized) {

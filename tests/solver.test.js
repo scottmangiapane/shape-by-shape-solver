@@ -4,18 +4,18 @@ const Solver = require('../solver.js');
 const example = Solver.solveBoth(Solver.EXAMPLE_BOARD);
 assert.ok(example.red, 'the example red layer should be solvable');
 assert.ok(example.yellow, 'the example yellow layer should be solvable');
-assert.equal(example.red.placements.length, 6);
-assert.equal(example.yellow.placements.length, 8);
+assert.equal(example.red.length, 6);
+assert.equal(example.yellow.length, 8);
 
 const unique = new Set();
 for (let i = 0; i < 8; i++) {
-  const puzzle = Solver.generatePuzzle();
-  const solution = Solver.solveBoth(puzzle.board);
+  const board = Solver.generatePuzzle();
+  const solution = Solver.solveBoth(board);
   assert.ok(solution.red, `generated puzzle ${i + 1} should have a red-layer solution`);
   assert.ok(solution.yellow, `generated puzzle ${i + 1} should have a yellow-layer solution`);
-  assert.equal(solution.red.placements.length, 6);
-  assert.equal(solution.yellow.placements.length, 8);
-  unique.add(JSON.stringify(puzzle.board));
+  assert.equal(solution.red.length, 6);
+  assert.equal(solution.yellow.length, 8);
+  unique.add(JSON.stringify(board));
 }
 assert.ok(unique.size >= 6, 'repeated generation should offer genuinely different layouts');
 

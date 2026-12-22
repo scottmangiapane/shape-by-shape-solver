@@ -37,7 +37,7 @@ node tests/solver.test.js
 node tests/card-scanner.test.js
 ```
 
-The solver tests cover solving, randomized puzzle generation, and fast rejection of impossible all-red/all-yellow boards. The solver checks total shape area before searching and uses a cell-constrained search with a safety limit to avoid locking up on pathological inputs.
+The solver tests cover solving, randomized puzzle generation, and fast rejection of impossible all-red/all-yellow boards. The solver checks total shape area before searching, then always fills the spot that the fewest pieces can cover.
 
 The scanner tests read computer-drawn cards at different angles, sizes, and lighting, and check that pictures without a card are rejected.
 

@@ -67,7 +67,7 @@ const views = {
   'in cool light': { light: [0.75, 0.9, 1.1] },
   'with noise': { noise: 70 },
 };
-const boards = [Solver.EXAMPLE_BOARD, ...Array.from({ length: 5 }, () => Solver.generatePuzzle().board)];
+const boards = [Solver.EXAMPLE_BOARD, ...Array.from({ length: 5 }, () => Solver.generatePuzzle())];
 for (const board of boards) {
   for (const [name, view] of Object.entries(views)) {
     const result = Scanner.scan(drawCard(board, view));
