@@ -26,7 +26,7 @@ Keep the card’s whole teal frame in view and avoid glare. The puzzle is import
 
 ## Run locally
 
-Open `index.html` in a modern browser. No install, build step, or server is required. To host the app, publish `index.html`, `styles.css`, `app.js`, `scan-dialog.js`, `card-scanner.js`, and `solver.js` to any static host. Browsers only allow camera access on HTTPS sites and `localhost` (some also allow local files); choosing a photo works everywhere. The live site is hosted with GitHub Pages.
+Open `index.html` in a modern browser. No install, build step, or server is required. To host the app, publish `index.html`, `favicon.svg`, `styles.css`, `app.js`, `scan-dialog.js`, `card-scanner.js`, and `solver.js` to any static host. Browsers only allow camera access on HTTPS sites and `localhost` (some also allow local files); choosing a photo works everywhere. The live site is hosted with GitHub Pages.
 
 ## Tests
 
@@ -50,6 +50,7 @@ The scanner tests read computer-drawn cards at different angles, sizes, and ligh
 ## Project files
 
 - `index.html` — page structure and project introduction
+- `favicon.svg` — browser tab icon
 - `shape-by-shape-box.png` — ThinkFun game box image used in the introduction
 - `styles.css` — responsive interface
 - `app.js` — canvas rendering and interaction
