@@ -6,7 +6,7 @@
 
 A static browser-based solver for [ThinkFun’s](https://www.thinkfun.com/) Shape by Shape spatial puzzle. Scan a puzzle card with your camera or draw its red and yellow shapes, solve both layers, or generate a randomized challenge with a verified solution that stays hidden until revealed.
 
-**Try it online:** https://scottmangiapane.github.io/shape-by-shape-solver/
+**Try it online:** https://scottmangiapane.com/shape-by-shape-solver/
 
 ## Screenshot
 
